@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Klang
+GenericName=Audio Setup Wizard
+Comment=Bit-perfect audio setup for your USB DAC
+Exec=klang-gui
+Icon=klang
+Terminal=false
+Categories=AudioVideo;Audio;Settings;Qt;
+Keywords=audio;dac;hi-res;bit-perfect;pipewire;audiophile;
+StartupNotify=true
