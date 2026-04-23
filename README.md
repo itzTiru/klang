@@ -13,16 +13,20 @@ own `hw_params` while ALSA is running.
 
 ## Install
 
-```sh
-yay -S klang-git
-```
-
-Requires PipeWire + WirePlumber (default on most modern distros). The GUI
-extra pulls in PySide6:
+Klang is pre-publish. Install from source while it's still early:
 
 ```sh
-pip install 'klang[gui]'
+git clone https://github.com/itzTiru/klang.git
+cd klang
+pip install -e '.[gui]'
 ```
+
+Runtime requirements: PipeWire and WirePlumber (default on most modern
+distros), plus `pw-cat` and `pactl` from the `pipewire` package. The
+`[gui]` extra pulls in PySide6; omit it for a headless install.
+
+AUR and PyPI packages (`yay -S klang-git`, `pip install klang`) are
+planned once the install path is battle-tested across a few more DACs.
 
 ## Use it
 
