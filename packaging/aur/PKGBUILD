@@ -1,0 +1,63 @@
+# Maintainer: Tishan <abrasivecertified@gmail.com>
+pkgname=klang-git
+pkgver=0.1.0.r0.g0000000
+pkgrel=1
+pkgdesc="Bit-perfect audio for Linux, in three clicks."
+arch=('any')
+url="https://github.com/itzTiru/klang"
+license=('GPL-3.0-or-later')
+depends=(
+  'python'
+  'python-click'
+  'python-pydantic'
+  'python-rich'
+  'pipewire'
+  'wireplumber'
+)
+optdepends=(
+  'pyside6: GUI wizard (klang-gui)'
+)
+makedepends=(
+  'git'
+  'python-build'
+  'python-installer'
+  'python-hatchling'
+)
+provides=('klang')
+conflicts=('klang')
+source=("${pkgname}::git+${url}.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "${pkgname}"
+  # Derive version from the nearest v* tag, falling back to commit-count+sha.
+  local tag
+  if tag=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null); then
+    printf '%s.r%s.g%s' \
+      "${tag#v}" \
+      "$(git rev-list --count "${tag}"..HEAD)" \
+      "$(git rev-parse --short HEAD)"
+  else
+    printf '0.0.0.r%s.g%s' \
+      "$(git rev-list --count HEAD)" \
+      "$(git rev-parse --short HEAD)"
+  fi
+}
+
+build() {
+  cd "${pkgname}"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "${pkgname}"
+  # Tests run against the source tree; skip if pytest is unavailable.
+  if command -v pytest >/dev/null 2>&1; then
+    pytest -q
+  fi
+}
+
+package() {
+  cd "${pkgname}"
+  python -m installer --destdir="${pkgdir}" dist/*.whl
+}
